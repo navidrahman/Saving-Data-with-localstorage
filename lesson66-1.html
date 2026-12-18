@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My One Note</h1>
+    <textarea id="notebox" placeholder="Write your note here..."></textarea>
+    <button id="savebtn">Save</button>
+    <button id="removebtn">Remove</button>
+    <p id="status"></p>
+
+    <script>
+
+      const notebox = document.getElementById("notebox");
+      const savebtn = document.getElementById("savebtn");
+      const removebtn = document.getElementById("removebtn");
+      const status = document.getElementById("status");
+
+        // Load saved note from localStorage when the page loads
+        
+        savebtn.addEventListener("click", function() {
+            localStorage.setItem("myNote", notebox.value);
+            status.textContent = "Note saved! Try refreshing the page to see if it persists.";
+        });
+
+        // load when the page opens
+
+        const saved = localStorage.getItem("myNote");
+        if (saved !== null) {
+            notebox.value = saved;
+            status.textContent = "Welcome back! Your note has been loaded:" + saved;
+        }else {
+            status.textContent = "Not saved yet.";
+        }
+
+        removebtn.addEventListener("click", function() {
+            localStorage.removeItem("myNote");
+            notebox.value = "";
+            status.textContent = "Note removed!";
+        });
+
+   
+        
+    </script>
+
+</body>
+</html>

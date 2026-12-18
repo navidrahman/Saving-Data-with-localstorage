@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My Notes</h1>
+    <form id="noteForm">
+        <input id="noteInput" placeholder="Write your note here...">
+        <button type="submit">Save</button>
+    </form>
+    <p id="count"></p>
+    <ul id="notelist"></ul>
+
+    <script>
+
+        const noteForm = document.getElementById("noteForm");
+        const noteInput = document.getElementById("noteInput");
+        const count = document.getElementById("count");
+        const notelist = document.getElementById("notelist");
+
+        function saveNotes() {
+            localStorage.setItem("notes", JSON.stringify(notes));
+        }
+        let notes = JSON.parse(localStorage.getItem("notes")) || [];
+        
+        function showNotes() {
+            notelist.innerHTML = "";
+            notes.forEach(function(note){
+                const li = document.createElement("li");
+                li.textContent = note;
+                notelist.appendChild(li);
+            })
+            count.textContent = "You have " + notes.length + " notes.";
+        }
+        
+        noteForm.addEventListener("submit", function(event){
+            event.preventDefault();
+            const note = noteInput.value.trim();
+            if(note) {
+                notes.push(note);
+                saveNotes();
+                showNotes();
+                noteInput.value = "";
+            }
+        })
+    
+        showNotes();
+    </script>
+</body>
+</html>
